@@ -1,0 +1,143 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Air Transit</title>
+    <link rel="stylesheet" href="css/index.css" />
+  </head>
+  <body onload="initialize()">
+    <h1 style="text-align: center;">Air Transit</h1>
+    <div id="container">
+      <div style="display: flex; flex-direction: row;">
+         <div id="searchBar">
+          <div>
+            <h3>Flip Order</h3>
+            <button id="flip">Flip</button>
+          </div>
+          <div>
+            <h3 id="mergeSortTime"></h3>
+          </div>
+
+          
+          <hr>
+          <div>
+            <h3>Search For Airport</h3>
+            <input id="searchAirport" placeholder="Input Airport">
+            <select name="Search By" id="searchBy">
+              <option value="id">ID</option>
+              <option value="type">Type</option>
+              <option value="name">Name</option>
+              <option value="country">Country</option>
+            </select>
+            <button id="search">Search</button>
+            <h4 id="searchTime">Time taken: N/A</h4>
+          </div>
+          <hr>
+          <div>
+            <h3>Airport Info Tabs</h3>
+            <label for="tabularSort">Tab Sort Type</label>
+            <select name="tabularSort" id="tabularSort">
+              <option value="id">ID</option>
+              <option value="type">Type</option>
+              <option value="name">Name</option>
+              <option value="country">Country</option>
+              <option value="region">Region</option>
+              <option value="latitude">Latitude</option>
+              <option value="longitude">Longitude</option>
+              <option value="continent">Continent</option>
+            </select>
+            <h4 id="tabTime">Time taken: N/A</h4>
+          </div>
+          <hr>
+          <div>
+            <h3>Distance & Displacement Between Airports&#40;Press + to add airport&#41;</h3>
+            <input id="distance" placeholder="Number Airports to Calculate Distance and Displacement">
+            <button id="calculateDistandDisplacement" >Calculate</button>
+            <div id="savedAirports" placeholder="IDK">
+              <p id="bonus1Res">Distance: </p>
+              <br>
+              <p id="bonus1Time">Time taken: N/A</p>
+            </div>
+          </div>
+          <hr>
+          <div id="bonus2Container">
+            <h3>Transfer&#40;ID Only&#41;</h3>
+            <input type="text" id="transfer">
+            <button id="transferSubmit">Submit</button>
+            <p id="bonus2Time">Time taken: N/A</p> 
+          </div>
+          <hr>
+          <div>
+            <h3>Fastest Path&#40;ID Only&#41;</h3>
+            <div>
+              <label for="startAirport">Start Airport</label>
+              <input type="text" id="startAirport">
+              
+            </div>
+            <div>
+              <label for="endAirport">End Airport</label>
+              <input type="text" id="endAirport">
+            </div>
+              <label for="pathLength">Path Length</label>
+              <input type="number" name="pathLength" id="pathLength" max="6" min="3">
+              <button id="findFastestPath">Find</button>
+            <p id="bonus3Time">Time taken: N/A</p> 
+            
+            <br>
+            <pre id="bonus3Res"></pre>
+            <div id="bonus3Container"></div>
+          </div>
+          <hr>
+          <div>
+            <h3>Path To Desitination&#40;ID Only&#41;</h3>
+            <label for="pathSearchBy">Search By</label>
+            <select id="pathSearchBy">
+              <option value="time">Flight Time</option>
+              <option value="distance">Distance</option>
+              <option value="cost">Cost</option>
+            </select>
+            <br>
+            <label for="pathAirport1">Starting Airport</label>
+            <input type="text" id="pathAirport1">
+            <br>
+            <label for="pathTransfer1">Transfer 1&#40;Optional&#41;</label>
+            <input type="text" id="pathTransfer1">
+            <br>
+            <label for="pathTransfer2">Transfer 2&#40;Optional&#41;</label>
+            <input type="text" id="pathTransfer2">
+            <br>
+            <label for="pathAirport2">Airport Desitination</label>
+            <input type="text" id="pathAirport2">
+            <button id="pathSearch">Search</button>
+            <p id="bonus4Time">Time taken: N/A</p> 
+            <br>
+            <pre id="bonus4Res"></pre>
+          </div>
+          <hr>
+      </div>
+      
+        <div className="airport-div" id="Result">
+          </div>
+        </div>
+        
+        <div>
+
+        </div>
+      </div>
+     
+      
+    </div>
+
+
+    <button id="nextPage">Next</button>
+    <button id="prevPage">Previous</button>
+
+    <!--Do not move the line below-->
+    <script src="./dist/DO_NOT_TOUCH.js"></script>
+    <!--Do not move the line above-->
+    <script src="./dist/index.js"></script>
+    
+    <!-- <script src="./dist/sort.js"></script> -->
+    
+  </body>
+</html>

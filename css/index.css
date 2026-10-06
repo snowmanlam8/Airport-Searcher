@@ -1,0 +1,283 @@
+/*From chatgpt*/
+*,
+*::before,
+*::after { box-sizing: border-box; }
+#bonus3Res { white-space: pre-wrap; font-family: monospace; }
+#bonus4Res { white-space: pre-wrap; font-family: monospace; }
+/* ---------- Page ---------- */
+html, body {
+  height: 100%;
+}
+
+body{
+  margin: 0;
+  background: radial-gradient(1200px 800px at 10% -10%, rgba(99,102,241,0.08), transparent 45%),
+              radial-gradient(900px 700px at 110% 10%, rgba(14,165,233,0.08), transparent 40%),
+              #f7f7fb;
+  color: #0f172a;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  line-height: 1.5;
+}
+
+/* ---------- Headings ---------- */
+h1{
+  margin: 24px 0;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+h3{
+  margin: 0 0 8px 0;
+  font-weight: 700;
+}
+
+h4{
+  margin: 6px 0 0 0;
+  color: #475569;
+  font-weight: 500;
+}
+
+/* ---------- Layout ---------- */
+#container{
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px 24px;
+}
+
+#container > div[style*="display: flex"]{
+  display: grid !important;
+  grid-template-columns: 360px 1fr;
+  gap: 28px;
+}
+
+/* ---------- Sidebar ---------- */
+#searchBar{
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  padding: 18px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(2,6,23,0.08);
+  position: sticky;
+  top: 16px;
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+}
+
+#searchBar > div{
+  padding: 6px 2px;
+}
+
+/* Dividers */
+hr{
+  border: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #e5e7eb, transparent);
+  margin: 8px 0;
+}
+
+/* ---------- Form elements ---------- */
+input[type="text"],
+input[type="number"],
+input:not([type]),
+select{
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+  color: #0f172a;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+}
+
+input::placeholder{ color: #475569; }
+
+input:focus,
+select:focus{
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.35);
+}
+
+/* Inline labels look better stacked with margin */
+label{ display:block; margin: 8px 0 6px; color: #475569; font-weight: 600; }
+
+/* ---------- Buttons ---------- */
+button{
+  appearance: none;
+  border: none;
+  background: #2563eb;
+  color: white;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .05s ease, box-shadow .15s ease, background .15s ease;
+  box-shadow: 0 2px 8px rgba(2,6,23,0.06);
+}
+
+button:hover{ background: #1d4ed8; }
+button:active{ transform: translateY(1px); }
+button:disabled{
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+/* Small square icon-like buttons */
+.airport-button{
+  width: 42px;
+  height: 42px;
+  font-size: 22px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+}
+
+/* Pagination buttons */
+#nextPage, #prevPage{
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  margin-left: 8px;
+}
+#prevPage{ right: 118px; }
+
+/* ---------- Results area ---------- */
+#Result,
+#airport-div,
+.airport-div{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 18px;
+  align-content: start;
+}
+
+/* Each card */
+.single-airport{
+  display: block;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #ffffff;
+  padding: 14px;
+  box-shadow: 0 8px 20px rgba(2,6,23,0.08);
+  transition: transform .1s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.single-airport:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(2,6,23,0.12);
+  border-color: rgba(37, 99, 235, 0.35);
+}
+
+/* Card header */
+.airport-title{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 4px 10px;
+  border-bottom: 1px dashed #e5e7eb;
+  margin-bottom: 10px;
+}
+
+/* Card content blocks */
+.airport-information,
+.saved-airpot-information{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 14px;
+  padding: 6px 2px;
+}
+
+.airport-information p{
+  margin: 0;
+  font-size: 15px;
+}
+.saved-airpot-information p{
+  margin: 0;
+  font-size: 13px;
+  color: #475569;
+}
+
+/* Bonus sections text */
+#bonus1Res,
+#bonus3ResAirportOrder{
+  background: rgba(37,99,235,0.08);
+  border: 1px solid rgba(37,99,235,0.25);
+  color: #0f172a;
+  padding: 10px 12px;
+  border-radius: 10px;
+  white-space: pre-wrap;
+}
+
+/* Times */
+#searchTime, #tabTime, #bonus1Time, #bonus2Time, #bonus3Time{
+  color: #475569;
+  font-size: 13px;
+}
+
+/* ---------- Containers that were previously loose ---------- */
+#savedAirports{
+  display: block;
+  padding: 10px;
+  border: 1px dashed #e5e7eb;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(148,163,184,0.08), transparent);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px){
+  #container > div[style*="display: flex"]{
+    grid-template-columns: 1fr;
+  }
+  #searchBar{
+    position: static;
+    max-height: none;
+  }
+  #nextPage, #prevPage{
+    position: static;
+    margin: 12px 8px 0 0;
+  }
+}
+
+/* ---------- Motion prefs ---------- */
+@media (prefers-reduced-motion: reduce){
+  * { transition: none !important; animation: none !important; }
+}
+
+/* Keep header as a flex row */
+.airport-title{
+  display: flex;
+  align-items: flex-start; /* top-align when name wraps */
+  gap: 10px;
+  min-width: 0;
+}
+
+/* Fixed-size action button */
+.airport-button{
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;   /* fixed width, no grow/shrink */
+  padding: 0;
+  line-height: 1;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+/* Name/content block fills remaining width and wraps fully */
+.airport-title > :not(.airport-button){
+  flex: 1 1 auto;
+  min-width: 0;
+
+  /* override any previous truncation */
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+
+  /* wrap long words/IDs too */
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
